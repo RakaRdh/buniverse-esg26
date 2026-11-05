@@ -3,7 +3,7 @@
     <div class="overview-grid">
       <div class="overview-left">
         <h2 class="section-title overview-title">
-          <span class="overview-title-main">We Should Care About <span class="text-secondary-blue">The Planet & The People</span></span>
+          <span class="overview-title-green">We Should Care About</span> <span class="overview-title-blue">The Planet & The People</span>
         </h2>
         <div class="overview-body">
           <p>
@@ -14,11 +14,15 @@
         <div class="overview-benefits-group">
           <h3 class="benefits-heading">ESG Benefit for Company:</h3>
           <div class="benefits-grid">
-            <div class="benefit-pill">Risk Management</div>
-            <div class="benefit-pill">Future-Proofing</div>
-            <div class="benefit-pill">Build Trust & Reputation</div>
-            <div class="benefit-pill">Marketing Initiatives</div>
-            <div class="benefit-pill">Global Supply Chain Resilience</div>
+            <div class="benefits-col">
+              <div class="benefit-pill">Risk Management</div>
+              <div class="benefit-pill">Build Trust & Reputation</div>
+              <div class="benefit-pill">Global Supply Chain Resilience</div>
+            </div>
+            <div class="benefits-col">
+              <div class="benefit-pill">Future-Proofing</div>
+              <div class="benefit-pill">Marketing Initiatives</div>
+            </div>
           </div>
         </div>
       </div>

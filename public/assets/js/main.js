@@ -701,21 +701,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalCloseBtn = document.getElementById('speakerModalClose');
 
   const openSpeakerModal = (card) => {
-    const name = card.getAttribute('data-speaker-name');
-    const role = card.getAttribute('data-speaker-role');
-    const photo = card.getAttribute('data-speaker-photo');
-
-    if (modalSpeakerName) modalSpeakerName.textContent = name || '';
-    if (modalSpeakerRole) modalSpeakerRole.textContent = role || '';
-    if (modalSpeakerPhoto && photo) {
-      modalSpeakerPhoto.src = photo;
-      modalSpeakerPhoto.alt = name || 'Speaker';
-    }
-
-    if (speakerModal) {
-      speakerModal.classList.add('open');
-      speakerModal.setAttribute('aria-hidden', 'false');
-    }
+    // Disabled as requested
+    return;
   };
 
   const closeSpeakerModal = () => {

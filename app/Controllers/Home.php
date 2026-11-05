@@ -142,7 +142,7 @@ class Home extends BaseController
             }
 
             // Define ESG Palette Theme Properties
-             = [
+            $mapThemeTokens = [
                 // Primary ESG
                 '--primary-esg-1'  => '#e6f8ec',
                 '--primary-esg-2'  => '#c2edd0',

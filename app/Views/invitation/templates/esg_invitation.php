@@ -36,19 +36,19 @@
             --black-13: #000000;
 
             /* Red Palette */
-            --red-1: #f7e7e7;
-            --red-2: #ebc4c4;
-            --red-3: #db9696;
-            --red-4: #cb6565;
-            --red-5: #bb3636;
-            --red-6: #ac0a0a;
-            --red-7: #920909;
-            --red-8: #7a0707;
-            --red-9: #620606;
-            --red-10: #4d0505;
+            --red-1: #e6f8ec;
+            --red-2: #c2edd0;
+            --red-3: #91e0ac;
+            --red-4: #5ed185;
+            --red-5: #2ec360;
+            --red-6: #00b63d;
+            --red-7: #009b34;
+            --red-8: #00812b;
+            --red-9: #006823;
+            --red-10: #00521b;
 
             /* Accent Tokens */
-            --border-red: rgba(172, 10, 10, 0.4);
+            --border-red: rgba(0, 155, 52, 0.4);
             --border-subtle: rgba(255, 255, 255, 0.1);
             --text-primary: #ffffff;
             --text-secondary: #d9d9d9;
@@ -71,12 +71,12 @@
             height: 100%;
             height: 100dvh;
             overflow: hidden;
-            background: #000000;
+            background: linear-gradient(180deg, #C0F1D1 0%, #00B63D 100%);
             font-family: var(--font-sans);
-            color: var(--text-primary);
+            color: #00521b;
         }
 
-        /* Outer Fullscreen Container: Gradient dari #000000 (atas) ke #4d0505 (bawah) */
+        /* Outer Fullscreen Container: Gradient dari #000000 (atas) ke #00521b (bawah) */
         .invitation-wrapper {
             width: 100%;
             height: 100%;
@@ -84,7 +84,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(180deg, #000000 0%, #4d0505 100%);
+            background: linear-gradient(180deg, #C0F1D1 0%, #00B63D 100%);
             position: relative;
         }
 
@@ -95,7 +95,7 @@
             height: 100%;
             height: 100dvh;
             position: relative;
-            background: #000000;
+            background: #C0F1D1;
             box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
             overflow: hidden;
             display: flex;
@@ -114,7 +114,7 @@
             -webkit-overflow-scrolling: touch;
             padding-bottom: 0;
             box-sizing: border-box;
-            background: #000000;
+            background: linear-gradient(180deg, #C0F1D1 0%, #00B63D 100%);
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
@@ -155,29 +155,29 @@
             display: none;
         }
 
-        /* Sequential vertical background progression (Section 0 to 5) */
+        /* Sequential vertical background progression (Section 0 to 5) - #C0F1D1 (atas) ke #00B63D (bawah) */
         #section-cover {
-            background: #000000;
+            background: linear-gradient(180deg, #C0F1D1 0%, #a0e7b8 100%);
         }
 
         #section-detail {
-            background: linear-gradient(180deg, #000000 0%, #150202 100%);
+            background: linear-gradient(180deg, #a0e7b8 0%, #80dd9f 100%);
         }
 
         #section-rundown {
-            background: linear-gradient(180deg, #150202 0%, #360303 100%);
+            background: linear-gradient(180deg, #80dd9f 0%, #60d387 100%);
         }
 
         #section-rsvp {
-            background: linear-gradient(180deg, #360303 0%, #610505 100%);
+            background: linear-gradient(180deg, #60d387 0%, #40c96e 100%);
         }
 
         #section-contact {
-            background: linear-gradient(180deg, #610505 0%, #880808 100%);
+            background: linear-gradient(180deg, #40c96e 0%, #20bf55 100%);
         }
 
         #section-gratitude {
-            background: linear-gradient(180deg, #880808 0%, #ac0a0a 100%);
+            background: linear-gradient(180deg, #20bf55 0%, #00B63D 100%);
         }
 
         .slide-content {
@@ -192,7 +192,7 @@
         .slide-section-title {
             font-size: clamp(20px, 3vh, 26px);
             font-weight: 800;
-            color: #ffffff;
+            color: #00521B;
             text-align: center;
             margin-bottom: clamp(10px, 1.8vh, 22px);
             letter-spacing: -0.5px;
@@ -232,38 +232,38 @@
 
         .cover-salutation-text {
             font-size: clamp(13px, 1.8vh, 15px);
-            font-weight: 500;
-            color: #f5f5f5;
+            font-weight: 600;
+            color: #00521B;
             text-align: center;
             margin-bottom: clamp(8px, 1.4vh, 14px);
             letter-spacing: 0.3px;
         }
 
-        /* Glassmorphism Guest Card: Container Merah #AC0A0A opacity 25% + backdrop-filter glass */
+        /* Glassmorphism Guest Card: Container Merah #009b34 opacity 25% + backdrop-filter glass */
         .cover-guest-card {
-            background: rgba(172, 10, 10, 0.25);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(172, 10, 10, 0.45);
+            border: 1px solid rgba(0, 82, 27, 0.2);
             border-radius: 14px;
             padding: clamp(12px, 2vh, 18px) 16px;
             text-align: center;
             margin-bottom: clamp(10px, 1.6vh, 16px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            box-shadow: 0 8px 24px 0 rgba(0, 82, 27, 0.08);
         }
 
         .cover-guest-name {
             font-size: clamp(15px, 2.2vh, 18px);
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 800;
+            color: #00521B;
             margin-bottom: 4px;
             letter-spacing: -0.2px;
         }
 
         .cover-guest-role {
             font-size: clamp(12px, 1.6vh, 13px);
-            font-weight: 500;
-            color: #f0f0f0;
+            font-weight: 600;
+            color: #006823;
             line-height: 1.4;
         }
 
@@ -271,7 +271,7 @@
         .btn-open-invitation {
             display: block;
             width: 100%;
-            background: #ac0a0a;
+            background: #009b34;
             color: #ffffff;
             font-size: clamp(13px, 1.8vh, 15px);
             font-weight: 700;
@@ -280,13 +280,13 @@
             border-radius: 12px;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 18px rgba(172, 10, 10, 0.5);
+            box-shadow: 0 4px 18px rgba(0, 155, 52, 0.5);
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
         .btn-open-invitation:active {
             transform: scale(0.98);
-            background: #920909;
+            background: #00812b;
         }
 
         /* ================= 2. DETAIL SECTION (Waktu & Tempat) ================= */
@@ -307,19 +307,19 @@
             width: clamp(38px, 5vh, 44px);
             height: clamp(38px, 5vh, 44px);
             border-radius: 10px;
-            background: transparent;
-            border: 1.5px solid #ac0a0a;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid #00521B;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            color: #ac0a0a;
+            color: #00521B;
         }
 
         .detail-icon-box svg {
             width: clamp(18px, 2.5vh, 20px);
             height: clamp(18px, 2.5vh, 20px);
-            stroke: #ac0a0a;
+            stroke: #00521B;
             stroke-width: 2;
         }
 
@@ -329,15 +329,16 @@
 
         .detail-info-label {
             font-size: clamp(14px, 2vh, 16px);
-            font-weight: 700;
+            font-weight: 800;
             color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 82, 27, 0.35);
             line-height: 1.3;
         }
 
         .detail-info-sub {
             font-size: clamp(11.5px, 1.6vh, 13px);
-            font-weight: 400;
-            color: var(--text-secondary);
+            font-weight: 600;
+            color: #00521B;
             margin-top: 2px;
             line-height: 1.35;
         }
@@ -361,15 +362,15 @@
 
         /* ================= 3. RUNDOWN SECTION ================= */
         .rundown-table-card {
-            background: rgba(20, 13, 15, 0.7);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-radius: 16px;
-            border: 1px solid rgba(172, 10, 10, 0.45);
+            border: 1px solid rgba(0, 82, 27, 0.2);
             overflow: hidden;
             width: 100%;
             max-height: clamp(370px, 58vh, 500px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 10px 30px rgba(0, 82, 27, 0.1);
             display: flex;
             flex-direction: column;
         }
@@ -378,11 +379,11 @@
             display: grid;
             grid-template-columns: 92px 1fr;
             padding: 12px 16px;
-            background: linear-gradient(90deg, rgba(172, 10, 10, 0.85) 0%, rgba(122, 7, 7, 0.85) 100%);
-            font-weight: 700;
+            background: #007eb2;
+            font-weight: 800;
             font-size: 13.5px;
             color: #ffffff;
-            border-bottom: 1px solid rgba(172, 10, 10, 0.5);
+            border-bottom: 1px solid rgba(0, 82, 27, 0.15);
             letter-spacing: 0.3px;
             flex-shrink: 0;
         }
@@ -394,32 +395,31 @@
             -webkit-overflow-scrolling: touch;
             max-height: 100%;
             scrollbar-width: thin;
-            scrollbar-color: #ac0a0a rgba(20, 13, 15, 0.6);
+            scrollbar-color: #007eb2 rgba(230, 248, 236, 0.8);
         }
 
-        /* Custom Red Scrollbar for Webkit / Mobile Chrome */
         .rundown-table-body::-webkit-scrollbar {
             width: 6px;
         }
 
         .rundown-table-body::-webkit-scrollbar-track {
-            background: rgba(20, 13, 15, 0.6);
+            background: rgba(230, 248, 236, 0.8);
         }
 
         .rundown-table-body::-webkit-scrollbar-thumb {
-            background: #ac0a0a;
+            background: #007eb2;
             border-radius: 6px;
         }
 
         .rundown-table-body::-webkit-scrollbar-thumb:hover {
-            background: #d41111;
+            background: #005477;
         }
 
         .rundown-row {
             display: grid;
             grid-template-columns: 92px 1fr;
-            padding: 10px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 11px 16px;
+            border-bottom: 1px solid rgba(0, 82, 27, 0.08);
             align-items: center;
             gap: 12px;
         }
@@ -430,8 +430,8 @@
 
         .rundown-time {
             font-size: 12.5px;
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 800;
+            color: #00521B;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
             letter-spacing: -0.2px;
@@ -439,8 +439,8 @@
 
         .rundown-desc {
             font-size: 12.5px;
-            font-weight: 500;
-            color: #f5f5f5;
+            font-weight: 600;
+            color: #1a1e6f;
             line-height: 1.4;
             word-break: break-word;
         }
@@ -452,16 +452,19 @@
         .rundown-desc-sub {
             display: inline;
             font-size: 11px;
-            color: #d1d5db;
+            color: #00521B;
+            font-weight: 500;
             margin-left: 3px;
         }
 
         /* ================= 4. RSVP SECTION ================= */
         .rsvp-desc-text {
-            font-size: 13px;
-            color: #e5e5e5;
+            font-size: 13.5px;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 82, 27, 0.35);
             text-align: center;
             line-height: 1.5;
+            font-weight: 600;
             margin-bottom: 22px;
         }
 
@@ -478,11 +481,11 @@
             justify-content: center;
             padding: 14px 10px;
             border-radius: 12px;
-            background: rgba(20, 13, 15, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid rgba(0, 82, 27, 0.2);
+            color: #00521B;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.25s ease;
         }
@@ -492,50 +495,61 @@
         }
 
         .rsvp-label-card.active-attending {
-            background: rgba(16, 185, 129, 0.25);
-            border-color: #10b981;
-            color: #10b981;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+            background: #00521B;
+            border-color: #00521B;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 82, 27, 0.35);
         }
 
         .rsvp-label-card.active-declined {
-            background: rgba(239, 68, 68, 0.25);
-            border-color: #ef4444;
-            color: #ef4444;
-            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+            background: #c53030;
+            border-color: #c53030;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(197, 48, 48, 0.35);
         }
 
         .rsvp-textarea {
             width: 100%;
-            background: rgba(20, 13, 15, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(0, 82, 27, 0.25);
             border-radius: 12px;
             padding: 12px 14px;
-            color: #ffffff;
-            font-size: 13px;
+            color: #00521B;
+            font-size: 13.5px;
+            font-weight: 600;
             font-family: inherit;
             resize: none;
             margin-bottom: 16px;
             box-sizing: border-box;
         }
 
+        .rsvp-textarea::placeholder {
+            color: rgba(0, 82, 27, 0.55);
+            font-weight: 500;
+        }
+
         .rsvp-textarea:focus {
             outline: none;
-            border-color: var(--red-6);
+            border-color: #00521B;
+            background: #ffffff;
         }
 
         .btn-submit-rsvp {
             width: 100%;
-            background: #ac0a0a;
+            background: #00521B;
             color: #ffffff;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 800;
             padding: 14px 20px;
             border-radius: 12px;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 16px rgba(172, 10, 10, 0.4);
-            transition: transform 0.2s ease;
+            box-shadow: 0 4px 16px rgba(0, 82, 27, 0.4);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-submit-rsvp:hover {
+            background: #006823;
         }
 
         .btn-submit-rsvp:active {
@@ -548,21 +562,24 @@
             align-items: center;
             justify-content: space-between;
             padding: 14px 16px;
-            background: rgba(20, 13, 15, 0.55);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(8px);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid rgba(0, 82, 27, 0.18);
             border-radius: 12px;
             margin-bottom: 10px;
+            box-shadow: 0 4px 14px rgba(0, 82, 27, 0.08);
         }
 
         .contact-name {
             font-size: 14px;
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 800;
+            color: #00521B;
         }
 
         .contact-role {
             font-size: 12px;
+            color: #006823;
+            font-weight: 600;
             margin-top: 2px;
         }
 
@@ -585,15 +602,16 @@
             text-align: center;
             padding: 28px 20px;
             border-radius: 18px;
-            background: rgba(20, 13, 15, 0.55);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
-            border: 1px solid var(--border-red);
+            border: 1px solid rgba(0, 82, 27, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 82, 27, 0.12);
         }
 
         .gratitude-title {
             font-size: 26px;
             font-weight: 800;
-            color: #ffffff;
+            color: #00521B;
             margin-bottom: 12px;
             letter-spacing: -0.5px;
             font-family: var(--font-sans);
@@ -601,7 +619,8 @@
 
         .gratitude-desc {
             font-size: 13px;
-            color: #e5e5e5;
+            color: #006823;
+            font-weight: 600;
             line-height: 1.6;
             margin-bottom: 18px;
             font-family: var(--font-sans);
@@ -609,8 +628,8 @@
 
         .gratitude-company {
             font-size: 13px;
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 800;
+            color: #00521B;
             font-family: var(--font-sans);
         }
 
@@ -639,10 +658,10 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            background: rgba(20, 13, 15, 0.85);
+            background: rgba(0, 84, 119, 0.85);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1.5px solid #ac0a0a;
+            border: 1.5px solid #009b34;
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -676,10 +695,10 @@
             left: 14px;
             right: 14px;
             height: 56px;
-            background: rgba(14, 9, 11, 0.88);
+            background: rgba(0, 67, 94, 0.9);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(172, 10, 10, 0.4);
+            border: 1px solid rgba(0, 155, 52, 0.4);
             border-radius: 18px;
             z-index: 999;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
@@ -749,8 +768,8 @@
             width: 20px;
             height: 3px;
             border-radius: 2px;
-            background: #ac0a0a;
-            box-shadow: 0 0 8px #ac0a0a;
+            background: #009b34;
+            box-shadow: 0 0 8px #009b34;
         }
 
         /* ================= RSVP MODALS ================= */
@@ -783,7 +802,7 @@
             width: 100%;
             max-width: 340px;
             text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(172, 10, 10, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 155, 52, 0.2);
             transform: scale(0.92);
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
@@ -806,8 +825,8 @@
         .rsvp-spinner {
             width: 44px;
             height: 44px;
-            border: 3px solid rgba(172, 10, 10, 0.25);
-            border-top-color: #ac0a0a;
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #009b34;
             border-radius: 50%;
             animation: rsvpSpin 0.8s linear infinite;
             margin: 0 auto 16px;
@@ -834,7 +853,7 @@
         }
 
         .btn-modal-close {
-            background: linear-gradient(135deg, #ac0a0a, #7d0707);
+            background: linear-gradient(135deg, #009b34, #7d0707);
             color: #ffffff;
             border: none;
             padding: 10px 24px;
@@ -860,6 +879,9 @@
             z-index: 1; /* Di bawah konten slide (z-index: 2), di atas background section */
         }
     </style>
+    <!-- Three.js & SimplexNoise for AI Assistant Morphing Blob -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
 </head>
 
 <body>
@@ -895,7 +917,7 @@
                         <div class="cover-salutation-text" data-aos="fade-up" data-aos-duration="1200"
                             data-aos-delay="150">Kepada Yang Terhormat :</div>
 
-                        <!-- Container Tamu Merah #AC0A0A opacity 25% + Glass Effect -->
+                        <!-- Container Tamu Merah #009b34 opacity 25% + Glass Effect -->
                         <div class="cover-guest-card" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="250">
                             <div class="cover-guest-name"><?= esc($guest['name'] ?? 'Tamu Undangan Terhormat') ?></div>
                             <div class="cover-guest-role">
@@ -903,7 +925,7 @@
                             </div>
                         </div>
 
-                        <!-- Button Buka Undangan (#AC0A0A opacity 100%) -->
+                        <!-- Button Buka Undangan (#009b34 opacity 100%) -->
                         <button type="button" class="btn-open-invitation" data-aos="fade-up" data-aos-duration="1200"
                             data-aos-delay="350" onclick="handleOpenInvitation()">
                             Buka Undangan
@@ -1052,18 +1074,17 @@
                                 value="<?= esc($guest['invitation_code'] ?? '') ?>">
 
                             <div class="rsvp-option-group">
-                                <label
+                                <button type="button"
                                     class="rsvp-label-card <?= ($guest['rsvp_status'] ?? '') === 'attending' ? 'active-attending' : '' ?>"
-                                    id="labelAttending">
-                                    <input type="radio" name="rsvp_status" value="attending" <?= ($guest['rsvp_status'] ?? '') === 'attending' ? 'checked' : '' ?> onchange="updateRsvpSelection()">
+                                    id="labelAttending" onclick="toggleRsvpOption('attending')">
                                     <span>Hadir</span>
-                                </label>
-                                <label
+                                </button>
+                                <button type="button"
                                     class="rsvp-label-card <?= ($guest['rsvp_status'] ?? '') === 'declined' ? 'active-declined' : '' ?>"
-                                    id="labelDeclined">
-                                    <input type="radio" name="rsvp_status" value="declined" <?= ($guest['rsvp_status'] ?? '') === 'declined' ? 'checked' : '' ?> onchange="updateRsvpSelection()">
+                                    id="labelDeclined" onclick="toggleRsvpOption('declined')">
                                     <span>Berhalangan</span>
-                                </label>
+                                </button>
+                                <input type="hidden" name="rsvp_status" id="inputRsvpStatus" value="<?= esc($guest['rsvp_status'] ?? '') ?>">
                             </div>
 
                             <textarea name="notes" class="rsvp-textarea" rows="3"
@@ -1263,6 +1284,7 @@
 
         function playAudio() {
             if (!audio) return;
+            audio.volume = 0.3; // Pastikan selalu 30% volume
             audio.play().then(() => {
                 isAudioPlaying = true;
                 if (iconPlaying) iconPlaying.style.display = 'block';
@@ -1435,19 +1457,27 @@
 
         sections.forEach(sec => observer.observe(sec));
 
-        // RSVP Radio Selection
-        function updateRsvpSelection() {
-            const attendingRadio = document.querySelector('input[name="rsvp_status"][value="attending"]');
-            const declinedRadio = document.querySelector('input[name="rsvp_status"][value="declined"]');
+        // RSVP Toggle Selection (Clicking an active option toggles it to inactive)
+        function toggleRsvpOption(status) {
+            const inputStatus = document.getElementById('inputRsvpStatus');
             const labelAtt = document.getElementById('labelAttending');
             const labelDec = document.getElementById('labelDeclined');
 
-            if (attendingRadio && attendingRadio.checked) {
-                labelAtt.classList.add('active-attending');
-                labelDec.classList.remove('active-declined');
-            } else if (declinedRadio && declinedRadio.checked) {
-                labelDec.classList.add('active-declined');
+            if (inputStatus.value === status) {
+                // If already active, toggle to inactive (empty)
+                inputStatus.value = '';
                 labelAtt.classList.remove('active-attending');
+                labelDec.classList.remove('active-declined');
+            } else {
+                // Set to chosen status
+                inputStatus.value = status;
+                if (status === 'attending') {
+                    labelAtt.classList.add('active-attending');
+                    labelDec.classList.remove('active-declined');
+                } else if (status === 'declined') {
+                    labelDec.classList.add('active-declined');
+                    labelAtt.classList.remove('active-attending');
+                }
             }
         }
 
@@ -1533,136 +1563,136 @@
                 });
         }
 
-        // ================= PARTICLE NETWORK ENGINE (Full Screen JulianLaval Style) =================
-        /*
-         * Aturan Warna Partikel (1 Layar Penuh):
-         * 1. Awalnya warna partikel di seluruh layar SAMA, yaitu MERAH (#ac0a0a).
-         * 2. Partikel tetap merah selama berada di Cover, Detail, Rundown, hingga RSVP.
-         * 3. Warna partikel baru mulai bertransisi perlahan ke warna HITAM (#141414) saat user memasuki Section Contact.
-         * 4. Ketika mentok di bawah (Section Gratitude dengan background merah solid), warna partikel menjadi HITAM penuh.
-         */
-        class FullscreenParticleNetwork {
-            constructor(canvasId, particleCount, connectionDist) {
-                this.canvas = document.getElementById(canvasId);
-                if (!this.canvas) return;
-                this.ctx = this.canvas.getContext('2d');
-                this.particleCount = particleCount || 55;
-                this.connectionDist = connectionDist || 95;
-                this.particles = [];
-                this.animationFrameId = null;
+                                        // ================= SIMPLEX NOISE MORPHING BLOBS (TOP-RIGHT & BOTTOM-LEFT) =================
+        (function () {
+            var canvas = document.getElementById('particleCanvas');
+            if (!canvas) return;
 
-                this.init();
-            }
+            var container = document.querySelector('.invitation-container') || document.body;
+            var width = container.clientWidth || window.innerWidth;
+            var height = container.clientHeight || window.innerHeight;
 
-            init() {
-                this.resize();
-                window.addEventListener('resize', () => {
-                    this.resize();
-                });
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+            camera.position.z = 5;
 
-                this.particles = [];
-                for (let i = 0; i < this.particleCount; i++) {
-                    this.particles.push({
-                        x: Math.random() * this.canvas.width,
-                        y: Math.random() * this.canvas.height,
-                        vx: (Math.random() - 0.5) * 0.65,
-                        vy: (Math.random() - 0.5) * 0.65,
-                        radius: Math.random() * 1.5 + 1.2
-                    });
+            var renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                antialias: true,
+                alpha: true
+            });
+            renderer.setClearColor(0x000000, 0.0);
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(window.devicePixelRatio || 1);
+
+            window.addEventListener('resize', function () {
+                var w = container.clientWidth || window.innerWidth;
+                var h = container.clientHeight || window.innerHeight;
+                canvas.width = w;
+                canvas.height = h;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            var simplex = (typeof SimplexNoise !== 'undefined') ? new SimplexNoise() : null;
+
+            // Material using color #80CAAF with high shininess
+            var material = new THREE.MeshPhongMaterial({
+                color: 0x80CAAF,
+                shininess: 95,
+                specular: 0xffffff,
+                transparent: true,
+                opacity: 0.92
+            });
+
+            // Geometry radius 0.65 (slightly smaller than default 0.8)
+            var baseRadius = 0.65;
+            var geom1 = new THREE.SphereGeometry(baseRadius, 64, 64);
+            var geom2 = new THREE.SphereGeometry(baseRadius * 0.9, 64, 64);
+
+            // Clone initial position arrays for accurate procedural deformation
+            var origPos1 = new Float32Array(geom1.attributes.position.array);
+            var origPos2 = new Float32Array(geom2.attributes.position.array);
+
+            // 1. Blob Pojok Kanan Atas
+            var sphereTopRight = new THREE.Mesh(geom1, material);
+            sphereTopRight.position.set(1.4, 2.0, -0.5);
+            scene.add(sphereTopRight);
+
+            // 2. Blob Pojok Kiri Bawah
+            var sphereBottomLeft = new THREE.Mesh(geom2, material);
+            sphereBottomLeft.position.set(-1.4, -2.0, -0.5);
+            scene.add(sphereBottomLeft);
+
+            // Lighting setup as per reference
+            var lightTop = new THREE.DirectionalLight(0xFFFFFF, 0.8);
+            lightTop.position.set(0, 500, 200);
+            scene.add(lightTop);
+
+            var lightBottom = new THREE.DirectionalLight(0xFFFFFF, 0.35);
+            lightBottom.position.set(0, -500, 400);
+            scene.add(lightBottom);
+
+            var ambientLight = new THREE.AmbientLight(0x569783, 0.7);
+            scene.add(ambientLight);
+
+            // Morph parameters from reference:
+            // speed = 13, spikes = 0.6, processing = 1.0
+            var speed = 16.0;
+            var spikes = 0.65;
+            var processing = 1.0;
+
+            function deformMesh(geometry, origPositions, timeOffset) {
+                if (!simplex) return;
+                var posAttr = geometry.attributes.position;
+                var arr = posAttr.array;
+                var count = posAttr.count;
+
+                var time = performance.now() * 0.00001 * speed * Math.pow(processing, 3) + timeOffset;
+                var currentSpikes = spikes * processing;
+
+                for (var i = 0; i < count; i++) {
+                    var idx = i * 3;
+                    var ox = origPos1[idx];
+                    var oy = origPos1[idx + 1];
+                    var oz = origPos1[idx + 2];
+
+                    // Normalize original vertex vector
+                    var len = Math.sqrt(ox * ox + oy * oy + oz * oz) || 1;
+                    var nx = ox / len;
+                    var ny = oy / len;
+                    var nz = oz / len;
+
+                    // Compute 3D simplex noise deformation
+                    var noise = simplex.noise3D(nx * currentSpikes, ny * currentSpikes, nz * currentSpikes + time);
+                    var scale = baseRadius * (1.0 + 0.35 * noise);
+
+                    arr[idx] = nx * scale;
+                    arr[idx + 1] = ny * scale;
+                    arr[idx + 2] = nz * scale;
                 }
 
-                this.animate();
+                posAttr.needsUpdate = true;
+                geometry.computeVertexNormals();
             }
 
-            resize() {
-                const container = document.querySelector('.invitation-container');
-                const rect = container ? container.getBoundingClientRect() : this.canvas.getBoundingClientRect();
-                this.canvas.width = rect.width || window.innerWidth;
-                this.canvas.height = rect.height || window.innerHeight;
+            function animate() {
+                deformMesh(geom1, origPos1, 0.0);
+                deformMesh(geom2, origPos2, 10.0);
+
+                sphereTopRight.rotation.y += 0.003;
+                sphereTopRight.rotation.z += 0.002;
+
+                sphereBottomLeft.rotation.y -= 0.003;
+                sphereBottomLeft.rotation.z -= 0.002;
+
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
             }
 
-            // Hitung warna partikel & garis saat ini berdasarkan posisi scroll viewport
-            getCurrentNetworkColor(alpha) {
-                let ratio = 0;
-                if (viewport) {
-                    const currentScroll = viewport.scrollTop;
-                    const contactSection = document.getElementById('section-contact');
-                    const gratitudeSection = document.getElementById('section-gratitude');
-
-                    if (contactSection && gratitudeSection) {
-                        const contactTop = contactSection.offsetTop;
-                        const gratitudeTop = gratitudeSection.offsetTop;
-                        const maxScroll = Math.max(gratitudeTop, contactTop + 1);
-
-                        if (currentScroll > contactTop) {
-                            ratio = Math.max(0, Math.min(1, (currentScroll - contactTop) / (maxScroll - contactTop)));
-                        } else {
-                            ratio = 0;
-                        }
-                    } else {
-                        const maxScroll = (viewport.scrollHeight - viewport.clientHeight) || 1;
-                        const scrollRatio = currentScroll / maxScroll;
-                        if (scrollRatio > 0.65) {
-                            ratio = Math.min(1, (scrollRatio - 0.65) / 0.35);
-                        }
-                    }
-                }
-
-                // Interpolate: Red (172, 10, 10) to Black (20, 20, 20)
-                const r = Math.round(172 + (20 - 172) * ratio);
-                const g = Math.round(10 + (20 - 10) * ratio);
-                const b = Math.round(10 + (20 - 10) * ratio);
-                return `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
-            }
-
-            animate() {
-                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
-                const pColor = this.getCurrentNetworkColor(0.85);
-
-                // Update & draw particles
-                for (let i = 0; i < this.particles.length; i++) {
-                    const p = this.particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-
-                    if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
-
-                    this.ctx.beginPath();
-                    this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                    this.ctx.fillStyle = pColor;
-                    this.ctx.fill();
-
-                    // Connect neighboring particles with line
-                    for (let j = i + 1; j < this.particles.length; j++) {
-                        const p2 = this.particles[j];
-                        const dx = p.x - p2.x;
-                        const dy = p.y - p2.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-
-                        if (dist < this.connectionDist) {
-                            const lineAlpha = (1 - dist / this.connectionDist) * 0.45;
-                            const lineColor = this.getCurrentNetworkColor(lineAlpha);
-
-                            this.ctx.beginPath();
-                            this.ctx.moveTo(p.x, p.y);
-                            this.ctx.lineTo(p2.x, p2.y);
-                            this.ctx.strokeStyle = lineColor;
-                            this.ctx.lineWidth = 0.85;
-                            this.ctx.stroke();
-                        }
-                    }
-                }
-
-                this.animationFrameId = requestAnimationFrame(() => this.animate());
-            }
-        }
-
-        // Initialize particle network on fullscreen canvas
-        window.addEventListener('DOMContentLoaded', () => {
-            new FullscreenParticleNetwork('particleCanvas', 52, 95);
-        });
+            requestAnimationFrame(animate);
+        })();
     </script>
 
 </body>

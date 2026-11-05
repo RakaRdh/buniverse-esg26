@@ -43,7 +43,7 @@ class InvitationController extends BaseController
         $isEventEnded = (time() > $eventEndTimestamp);
 
         // 5. Determine active template
-        $templateKey = 'malam_apresiasi';
+        $templateKey = 'esg_invitation';
         if (!empty($guest['template_id'])) {
             $tpl = $db->table('invitation_templates')->where('id', $guest['template_id'])->where('is_active', 1)->get()->getRowArray();
             if ($tpl && !empty($tpl['template_key'])) {
@@ -147,7 +147,7 @@ class InvitationController extends BaseController
      */
     public function preview()
     {
-        $templateKey = trim((string)$this->request->getGet('template')) ?: 'malam_apresiasi';
+        $templateKey = trim((string)$this->request->getGet('template')) ?: 'esg_invitation';
         $templateKey = preg_replace('/[^a-zA-Z0-9_-]/', '', $templateKey);
 
         $dummyGuest = [
@@ -172,7 +172,7 @@ class InvitationController extends BaseController
 
         $viewPath = 'invitation/templates/' . $templateKey;
         if (!is_file(APPPATH . 'Views/' . $viewPath . '.php')) {
-            $viewPath = 'invitation/templates/malam_apresiasi';
+            $viewPath = 'invitation/templates/esg_invitation';
         }
 
         $db = \Config\Database::connect();

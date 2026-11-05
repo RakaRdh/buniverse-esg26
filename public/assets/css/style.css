@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    INVESTOR DAILY ESG 2026 - MAIN STYLESHEET
    Accurately crafted with ESG Design System Palette (Green, Cyan & Navy)
    ========================================================================== */
@@ -104,7 +104,7 @@
   --font-serif: 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
 
   --container-max-width: 1440px;
-  --container-padding: 80px;
+  --container-padding: 104px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -503,9 +503,9 @@ button {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.25fr 0.75fr;
   gap: 48px;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .overview-left {
@@ -513,6 +513,49 @@ button {
   flex-direction: column;
 }
 
+.overview-title {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.3;
+}
+
+.overview-title span {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 0;
+}
+
+.overview-title span::after {
+  display: none;
+}
+
+.overview-title-green {
+  color: var(--primary-esg-10, #00521b);
+  position: relative;
+  padding-bottom: 8px !important;
+  white-space: nowrap;
+}
+
+.overview-title-green::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary-esg-8, #00812b);
+  border-radius: 2px;
+}
+
+.overview-title-blue {
+  color: var(--secondary-esg-6, #0094d1);
+  white-space: nowrap;
+}
 .overview-body {
   display: flex;
   flex-direction: column;
@@ -530,7 +573,7 @@ button {
 .overview-right {
   display: flex;
   justify-content: flex-end;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .overview-img-wrap {
@@ -1181,8 +1224,8 @@ button {
 }
 
 .map-social-btn:hover {
-  background-color: transparent;
-  border-color: #090607;
+  background-color: var(--primary-esg-8, #00812b);
+  border-color: var(--primary-esg-8, #00812b);
   color: #ffffff;
 }
 
@@ -4813,7 +4856,7 @@ button {
   opacity: 0.25;
 }
 
-/* Static Luminance & Radial Text-Cutout Mask Wrapper per Hero Revision Brief §B */
+/* Static Luminance & Radial Text-Cutout Mask Wrapper per Hero Revision Brief Â§B */
 .hero-deco-main-mask {
   position: absolute;
   inset: 0;
@@ -4834,7 +4877,7 @@ button {
   mask-repeat: no-repeat, no-repeat;
 }
 
-/* Deco B: Large 3D Disc Center-Right per Hero Revision Brief §C */
+/* Deco B: Large 3D Disc Center-Right per Hero Revision Brief Â§C */
 .hero-deco-main-perspective {
   top: var(--deco-cy, 50%);
   left: var(--deco-cx, 68%);
@@ -5588,9 +5631,17 @@ button {
 
 .benefits-grid {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.benefits-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
-  max-width: 540px;
 }
 
 .benefit-pill {
@@ -5941,4 +5992,162 @@ a.nav-link.active {
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.45) !important;
   box-shadow: 0 8px 24px rgba(0, 84, 119, 0.5) !important;
+}
+
+
+/* ==========================================================================
+   ESG MODAL, FOOTER & SCHEDULE TEXT COLOR OVERRIDES
+   ========================================================================== */
+
+/* 1. Modal Speaker (Gambar 1): Linear gradient dari primary-esg-7 (#009b34) ke secondary-esg-7 (#007eb2) */
+.speaker-modal-dialog,
+.speaker-modal-container {
+  background: linear-gradient(135deg, var(--primary-esg-7, #009b34) 0%, var(--secondary-esg-7, #007eb2) 100%) !important;
+}
+
+/* 2. Footer (Gambar 2): Bener-bener transparan */
+.site-footer,
+.map-footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-top: none !important;
+}
+
+/* 3. Tulisan di Schedule (Gambar 3): Warna teks diputihkan */
+.map-session-title .session-title-main,
+.session-title-main,
+.map-session-subtitle,
+.session-subtitle,
+.session-title-sub,
+.map-schedule-row .session-title,
+.map-schedule-row p,
+.map-schedule-row span:not(.map-schedule-time span) {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   SCHEDULE EVENT INFO BANNER (Gambar 2 - schedule.webp)
+   ========================================================================== */
+.schedule-banner-card {
+  margin-top: 24px;
+  margin-bottom: 40px;
+  width: 100%;
+  min-height: 220px;
+  border-radius: 20px;
+  border: 2px solid #80CAAF;
+  overflow: hidden;
+  background-image: url('../img/schedule.webp');
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); */
+  box-sizing: border-box;
+}
+
+.schedule-banner-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 30, 12, 0.38);
+  pointer-events: none;
+}
+
+.schedule-banner-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  text-align: center;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.schedule-banner-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.schedule-col-tag {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.schedule-col-main {
+  font-family: var(--font-sans);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.schedule-col-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-top: 4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.schedule-banner-divider {
+  width: 1.5px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.65);
+  margin: 0 20px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .schedule-banner-card {
+    min-height: auto;
+    border-radius: 16px;
+  }
+  .schedule-banner-inner {
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px 16px;
+  }
+  .schedule-banner-divider {
+    width: 60%;
+    height: 1.5px;
+    margin: 4px 0;
+  }
+  .schedule-col-main {
+    font-size: 32px;
+  }
+  .schedule-col-sub {
+    font-size: 18px;
+  }
+}
+
+/* Footer Social Icons & Nav Hover: primary-esg-8 (#00812b) */
+.map-social-btn:hover,
+a.map-social-btn:hover {
+  background-color: var(--primary-esg-8, #00812b) !important;
+  border-color: var(--primary-esg-8, #00812b) !important;
+  color: #ffffff !important;
+}
+
+.map-footer-nav-link:hover,
+a.map-footer-nav-link:hover {
+  color: var(--primary-esg-8, #00812b) !important;
+  opacity: 1 !important;
 }
