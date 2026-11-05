@@ -2,7 +2,7 @@
   <div class="container">
     <div class="about-us-header">
       <h2 class="section-title about-us-title">
-        <span><?= esc($overview['heading'] ?? ($site['title'] ?? 'BeritaSatu Malam Apresiasi 2026')) ?></span>
+        <span>Investor Daily ESG 2026</span>
       </h2>
     </div>
 

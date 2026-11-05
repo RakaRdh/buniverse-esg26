@@ -3,7 +3,7 @@
     <div class="overview-grid">
       <div class="overview-left">
         <h2 class="section-title overview-title">
-          <span><?= esc($overview['title'] ?? 'Overview') ?></span>
+          <span>We Should Care About The Planet & The People</span>
         </h2>
         <div class="overview-body">
           <?php if (!empty($overview['intro'])): ?>
