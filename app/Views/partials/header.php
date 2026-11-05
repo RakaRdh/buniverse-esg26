@@ -5,7 +5,7 @@
       <?php /* Brand lockup with B-Universe Logo */ ?>
       <div class="brand-lockup">
         <a href="#home" class="brand-logo-link brand-logo-link-a" aria-label="B-Universe">
-          <img src="<?= base_url('assets/img/buniverse-white.webp') ?>" alt="B-Universe" class="brand-logo-ids" style="height: 38px;">
+          <img src="<?= base_url('assets/img/buniverse.webp') ?>" alt="B-Universe" class="brand-logo-ids" style="height: 38px;">
         </a>
       </div>
 
