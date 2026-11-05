@@ -5787,3 +5787,158 @@ button {
     gap: 40px;
   }
 }
+
+
+/* ==========================================================================
+   ESG REFINEMENT OVERRIDES (Navbar, Schedule, Stats, Back To Top)
+   ========================================================================== */
+
+/* 1. Navbar text to black (override anything else) */
+.site-header .nav-link,
+.site-nav .nav-link,
+a.nav-link {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active,
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active,
+a.nav-link:hover,
+a.nav-link.active {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+.site-header .nav-link::after,
+.site-nav .nav-link::after {
+  background-color: #000000 !important;
+}
+
+/* 2. Schedule Section (Gambar 2): seamless background & secondary esg-7 replace gold */
+.map-schedule-section {
+  background: transparent !important;
+  padding: 60px 0 80px 0;
+}
+
+.map-schedule-red-bar {
+  background-color: var(--secondary-esg-7, #007eb2) !important;
+}
+
+.map-schedule-info-bar {
+  background-color: var(--secondary-esg-7, #007eb2) !important;
+  border-radius: 12px;
+}
+
+.map-schedule-time {
+  background-color: var(--secondary-esg-7, #007eb2) !important;
+  color: #ffffff !important;
+}
+
+.map-speaker-grid .speaker-card {
+  background-color: var(--secondary-esg-7, #007eb2) !important;
+  border-radius: 14px;
+}
+
+.map-speaker-grid .speaker-card::before {
+  background: linear-gradient(180deg, var(--secondary-esg-7, #007eb2) 0%, var(--secondary-esg-9, #005477) 100%) !important;
+}
+
+.map-speaker-grid .speaker-photo-wrap {
+  background: linear-gradient(180deg, #00435e 0%, #007eb2 100%) !important;
+}
+
+.map-speaker-grid .speaker-name {
+  color: #ffffff !important;
+}
+
+.map-speaker-grid .speaker-role {
+  color: #e6f4fa !important;
+}
+
+/* Schedule row border line to subtle green/blue */
+.map-schedule-row {
+  border-bottom: 1px solid rgba(0, 82, 27, 0.15) !important;
+}
+
+.map-session-title .session-title-main {
+  color: var(--primary-esg-10, #00521b) !important;
+}
+
+.map-session-subtitle {
+  color: var(--primary-esg-9, #006823) !important;
+}
+
+/* 3. About Stats Banner (Gambar 3): Larger height & gap 270px */
+.about-stats-banner {
+  margin-top: 48px;
+  width: 100%;
+  min-height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-image: url('../img/about-stats.webp');
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.about-stats-inner {
+  position: relative;
+  z-index: 1;
+  padding: 44px 28px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.about-stats-heading {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+}
+
+.about-stats-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 270px !important;
+  width: 100%;
+}
+
+@media (max-width: 992px) {
+  .about-stats-grid {
+    gap: 80px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-stats-grid {
+    gap: 40px !important;
+  }
+}
+
+/* 4. Tombol Back to Top: secondary esg-7 (#007eb2) hover ke secondary esg-9 (#005477) */
+.back-to-top-btn {
+  background: var(--secondary-esg-7, #007eb2) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 6px 20px rgba(0, 84, 119, 0.35) !important;
+}
+
+.back-to-top-btn:hover {
+  background: var(--secondary-esg-9, #005477) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(0, 84, 119, 0.5) !important;
+}
