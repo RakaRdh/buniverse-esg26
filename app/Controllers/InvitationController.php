@@ -157,17 +157,19 @@ class InvitationController extends BaseController
             'position'        => 'Tamu Undangan VIP',
             'email'           => 'tamu.vip@b-universe.id',
             'phone'           => '0812-3456-7890',
-            'invitation_code' => 'MAP-PREVIEW',
+            'invitation_code' => 'ESG-PREVIEW',
             'slug'            => 'preview',
             'rsvp_status'     => 'pending',
             'notes'           => '',
         ];
 
-        $dummyEvent = [
-            'title'            => 'BeritaSatu Malam Apresiasi 2026',
-            'theme'            => 'Menggerakkan Perubahan, Menginspirasi Negeri',
-            'event_date_start' => '2026-11-20',
-            'event_date_end'   => '2026-11-20',
+        $db = \Config\Database::connect();
+        $event = $db->table('events')->where('slug', 'esg-2026')->get()->getRowArray() ?: [
+            'id'               => 0,
+            'title'            => 'Investor Daily ESG 2026',
+            'theme'            => 'Mendorong Keberlanjutan Melalui Transformasi Hijau dan Tata Kelola Bersih',
+            'event_date_start' => '2026-12-10',
+            'event_date_end'   => '2026-12-10',
         ];
 
         $viewPath = 'invitation/templates/' . $templateKey;
@@ -175,13 +177,22 @@ class InvitationController extends BaseController
             $viewPath = 'invitation/templates/esg_invitation';
         }
 
-        $db = \Config\Database::connect();
         $scheduleSessions = [];
-        $scheduleDay = $db->table('schedule_days')
-            ->where('event_id', 4)
-            ->orderBy('day_number', 'ASC')
-            ->get()
-            ->getRowArray();
+        $scheduleDay = null;
+        if (!empty($event['id'])) {
+            $scheduleDay = $db->table('schedule_days')
+                ->where('event_id', $event['id'])
+                ->orderBy('day_number', 'ASC')
+                ->get()
+                ->getRowArray();
+        }
+
+        if (!$scheduleDay) {
+            $scheduleDay = $db->table('schedule_days')
+                ->orderBy('day_number', 'ASC')
+                ->get()
+                ->getRowArray();
+        }
 
         if ($scheduleDay) {
             $scheduleSessions = $db->table('schedule_sessions')
@@ -193,7 +204,7 @@ class InvitationController extends BaseController
 
         return view($viewPath, [
             'guest'            => $dummyGuest,
-            'event'            => $dummyEvent,
+            'event'            => $event,
             'scheduleDay'      => $scheduleDay,
             'scheduleSessions' => $scheduleSessions,
             'isEventEnded'     => false,

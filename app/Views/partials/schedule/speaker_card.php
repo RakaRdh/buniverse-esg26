@@ -11,8 +11,6 @@ if (!str_starts_with($photoUrl, 'http')) {
 }
 ?>
 <div class="speaker-card" 
-     role="button" 
-     tabindex="0" 
      data-speaker-name="<?= esc($speaker['name']) ?>" 
      data-speaker-role="<?= esc($speaker['role']) ?>" 
      data-speaker-photo="<?= esc($photoUrl) ?>"

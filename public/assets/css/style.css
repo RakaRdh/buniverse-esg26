@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    INVESTOR DAILY ESG 2026 - MAIN STYLESHEET
    Accurately crafted with ESG Design System Palette (Green, Cyan & Navy)
    ========================================================================== */
@@ -425,9 +425,9 @@ button {
   width: 100%;
   height: 100%;
   background-image: url('../img/bg.webp');
-  background-repeat: repeat-y;
+  background-repeat: no-repeat;
   background-position: top center;
-  background-size: 100% auto;
+  background-size: 100% 100%;
   pointer-events: none;
   z-index: 0;
   opacity: 0.95;
@@ -3802,7 +3802,7 @@ button {
     height: 100vh;
     height: 100dvh;
     /* background merah semi-transparan */
-  background-color: rgb(9, 6, 7, 0.55) !important;
+  background-color: rgba(230, 248, 236, 0.88) !important;
 
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   backdrop-filter: blur(12px) saturate(160%);
@@ -6150,4 +6150,246 @@ a.map-social-btn:hover {
 a.map-footer-nav-link:hover {
   color: var(--primary-esg-8, #00812b) !important;
   opacity: 1 !important;
+}
+
+
+/* ==========================================================================
+   MOBILE OVERVIEW, STRETCHED BG & SPEAKER CARD CURSOR REFINEMENTS
+   ========================================================================== */
+
+/* 1. Stretch bg.webp across content-bg-wrapper (Gambar 2 & 3) */
+.content-bg-wrapper::before {
+  background-repeat: no-repeat !important;
+  background-position: top center !important;
+  background-size: 100% 100% !important;
+}
+
+/* 2. Speaker Card on Desktop: Normal cursor & disable clickable hover effect (Gambar 4) */
+.speaker-card,
+.map-speaker-grid .speaker-card,
+.speaker-tile {
+  cursor: default !important;
+}
+
+.speaker-card:hover,
+.map-speaker-grid .speaker-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.speaker-card::before,
+.map-speaker-grid .speaker-card::before,
+.speaker-card:hover::before,
+.map-speaker-grid .speaker-card:hover::before {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Overview title text color to primary-esg-7 */
+.overview-title,
+.overview-title-green,
+.overview-title-blue {
+  color: var(--primary-esg-7, #009b34) !important;
+}
+
+/* 3. Overview Mobile Layout: Judul -> Gambar -> Desc -> Benefits (Gambar 1 & 5) */
+@media (max-width: 992px) {
+  .overview-section {
+    padding: 40px 0;
+    overflow-x: hidden;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .overview-left {
+    display: contents !important;
+  }
+
+  .overview-title {
+    order: 1 !important;
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    gap: 6px 10px !important;
+    font-size: clamp(22px, 5.8vw, 28px) !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 12px !important;
+    max-width: 100% !important;
+    color: var(--primary-esg-7, #009b34) !important;
+  }
+
+  .overview-title::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 140px !important;
+    height: 3px !important;
+    background-color: var(--primary-esg-8, #00812b) !important;
+    border-radius: 2px !important;
+  }
+
+  .overview-title-green,
+  .overview-title-blue {
+    white-space: normal !important;
+    max-width: 100%;
+    padding-bottom: 0 !important;
+    color: var(--primary-esg-7, #009b34) !important;
+  }
+
+  .overview-title-green::after,
+  .overview-title-blue::after {
+    display: none !important;
+  }
+
+  .overview-right {
+    order: 2 !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+    width: 100%;
+  }
+
+  .overview-img {
+    max-width: 280px !important;
+    width: 100%;
+    height: auto;
+  }
+
+  .overview-body {
+    order: 3 !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .overview-body p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .overview-benefits-group {
+    order: 4 !important;
+    margin-top: 4px !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Susunan Benefits Mobile sesuai Gambar 5:
+     Baris 1: Risk Management | Future-Proofing
+     Baris 2: Build Trust & Reputation
+     Baris 3: Global Supply Chain Resilience
+     Baris 4: Marketing Initiatives */
+  .benefits-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: stretch !important;
+    justify-items: start !important;
+  }
+
+  .benefits-col {
+    display: contents !important;
+  }
+
+  .benefit-pill {
+    font-size: clamp(14px, 3.8vw, 16px) !important;
+    padding: 12px clamp(24px, 6.5vw, 36px) !important;
+    border-radius: 10px !important;
+    white-space: normal !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    line-height: 1.3;
+    box-sizing: border-box !important;
+    text-align: center;
+  }
+
+  .benefit-pill-1 {
+    order: 1;
+    grid-column: 1;
+    width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .benefit-pill-2 {
+    order: 2;
+    grid-column: 2;
+    width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .benefit-pill-3 {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+
+  .benefit-pill-4 {
+    order: 4;
+    grid-column: 1 / -1;
+  }
+
+  .benefit-pill-5 {
+    order: 5;
+    grid-column: 1 / -1;
+  }
+
+  /* 4. About Us Mobile Layout: Title -> Gambar (bsma.webp) -> Paragraf About -> Stats */
+  .about-us-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .about-us-left {
+    display: contents !important;
+  }
+
+  .about-us-right {
+    order: 1 !important;
+    justify-content: center !important;
+    padding-top: 0 !important;
+    width: 100%;
+  }
+
+  .about-us-body {
+    order: 2 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* 5. Mobile Sidebar Navigation: Match Desktop Navbar (rgba(230, 248, 236, 0.85) + Black Text) */
+@media (max-width: 768px) {
+  .site-nav {
+    background-color: rgba(230, 248, 236, 0.88) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+    backdrop-filter: blur(12px) saturate(160%) !important;
+    border-left: 1px solid rgba(0, 82, 27, 0.15) !important;
+    box-shadow: -12px 0 32px rgba(0, 40, 15, 0.18) !important;
+  }
+
+  .mobile-nav-header {
+    border-bottom: 1px solid rgba(0, 82, 27, 0.15) !important;
+  }
+
+  .nav-close-btn {
+    color: #000000 !important;
+  }
+
+  .site-nav .nav-link {
+    color: #000000 !important;
+    border-bottom: 1px solid rgba(0, 82, 27, 0.12) !important;
+  }
+
+  .nav-toggle-icon {
+    filter: brightness(0);
+  }
 }
