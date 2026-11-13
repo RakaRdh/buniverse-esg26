@@ -366,8 +366,12 @@ button {
 .hero-section {
   position: relative;
   width: 100%;
+  height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
   background-color: transparent;
   display: flex;
   align-items: center;
@@ -377,9 +381,12 @@ button {
 
 .hero-image-wrap {
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -387,17 +394,23 @@ button {
 
 .hero-picture {
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
   display: block;
 }
 
 .hero-static-img {
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
   min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
   object-fit: cover;
   object-position: center center;
   display: block;
@@ -3652,7 +3665,10 @@ button {
   }
 
   .hero-section {
-    min-height: 560px;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
   }
 
   .hero-bg-media {
@@ -3877,6 +3893,8 @@ button {
     min-height: 100dvh;
     height: 100vh;
     height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3891,19 +3909,26 @@ button {
   .hero-image-wrap,
   .hero-picture {
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
     min-height: 100vh;
     min-height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
     padding: 0 !important;
     margin: 0 !important;
     border-radius: 0 !important;
+    overflow: hidden;
   }
 
   .hero-static-img {
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh;
     min-height: 100vh;
     min-height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
     object-fit: cover;
     object-position: center center;
     border-radius: 0 !important;
