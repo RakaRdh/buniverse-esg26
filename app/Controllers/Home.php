@@ -45,7 +45,7 @@ class Home extends BaseController
                 'http://[::1]:8081/api/v1/event/esg-2026',
                 'http://127.0.0.1:8081/api/v1/event/esg-2026',
                 'http://localhost:8081/api/v1/event/esg-2026',
-                base_url('backend/api/v1/event/esg-2026'),
+                esg_url('backend/api/v1/event/esg-2026'),
             ];
 
             $fetched = null;
@@ -93,7 +93,7 @@ class Home extends BaseController
                 if (empty($url) || !is_string($url))
                     return $url;
                 if (preg_match('#^https?://[^/]+/(assets/.*|uploads/.*)$#', $url, $m)) {
-                    return base_url($m[1]);
+                    return esg_url($m[1]);
                 }
                 return $url;
             };
@@ -522,7 +522,7 @@ class Home extends BaseController
                 }
                 // Jika dekorasi berada di section location, ganti aset cakram/disc lama menjadi ribbon.png
                 if (($dec['section_key'] ?? '') === 'location') {
-                    $dec['image_url'] = base_url('assets/img/ribbon.png');
+                    $dec['image_url'] = esg_url('assets/img/ribbon.png');
                     $dec['tint_color'] = null; // Tampilkan ribbon warna asli tanpa tint biru/hitam
                 }
             }
@@ -534,7 +534,7 @@ class Home extends BaseController
                 }
                 // Jika custom placement berada di section location, ganti aset cakram/disc lama menjadi ribbon.png
                 if (($cp['section_key'] ?? '') === 'location') {
-                    $cp['image_url'] = base_url('assets/img/ribbon.png');
+                    $cp['image_url'] = esg_url('assets/img/ribbon.png');
                     $cp['tint_color'] = null; // Tampilkan ribbon warna asli tanpa tint biru/hitam
                 }
             }
@@ -644,14 +644,14 @@ class Home extends BaseController
      */
     private function fetchNewsFromPortal(string $portal, int $limit = 4): ?array
     {
-        $cacheKey = 'ids_news_' . $portal . '_limit' . $limit . '_v8';
+        $cacheKey = 'esg_news_' . $portal . '_limit' . $limit . '_v1';
         $cached = cache($cacheKey);
         if ($cached !== null) {
             return !empty($cached) ? $cached : null;
         }
 
         $portalUrls = [
-            'investor' => "https://api.investor.id/article/type=latest&num={$limit}&tag=investor-daily-summit-2026&page=1",
+            'investor' => "https://api.investor.id/article/type=latest&num={$limit}&tag=esg&page=1",
             'beritasatu' => "https://api.beritasatu.com/v4/article/type:bytag/tag:investor-daily-summit/start:0/limit:{$limit}",
             'jakartaglobe' => "https://api.jakartaglobe.id/apiweb-v2/search/keyword=investor-daily-summit&num={$limit}&page=0",
             'datasatu' => "http://172.20.70.195:8607/article/type:bytag/tag:investor-daily-summit/start:0/limit:{$limit}",
@@ -795,7 +795,7 @@ class Home extends BaseController
                     'headers' => [
                         'User-Agent' => (string) $this->request->getUserAgent(),
                         'X-Forwarded-For' => $this->request->getIPAddress(),
-                        'Referer' => (string) $this->request->getServer('HTTP_REFERER') ?: base_url(),
+                        'Referer' => (string) $this->request->getServer('HTTP_REFERER') ?: esg_url(),
                     ],
                     'http_errors' => false,
                 ]);

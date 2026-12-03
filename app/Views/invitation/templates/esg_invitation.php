@@ -893,7 +893,7 @@
             <canvas id="particleCanvas" class="particle-bg-canvas"></canvas>
 
             <!-- Audio Element (Audio MAP, default 30% volume) -->
-            <audio id="invitationAudio" src="<?= base_url('assets/audio/audio_map.mpeg') ?>" loop
+            <audio id="invitationAudio" src="<?= esg_url('assets/audio/audio_map.mpeg') ?>" loop
                 preload="auto"></audio>
 
             <!-- Vertical Snap Viewport: Exactly 6 Sections (Locked on Cover until Buka Undangan) -->
@@ -903,13 +903,13 @@
                 <section class="slide-section" id="section-cover" data-index="0" data-label="Cover">
                     <!-- B-Universe Logo di kiri atas -->
                     <div class="cover-header-logo" data-aos="fade-down" data-aos-duration="1200">
-                        <img src="<?= base_url('assets/img/buniverse-white.webp') ?>" alt="B-Universe">
+                        <img src="<?= esg_url('assets/img/buniverse-white.webp') ?>" alt="B-Universe">
                     </div>
 
                     <div class="slide-content">
                         <!-- Elemen cover-hero.webp di tengah -->
                         <div class="cover-hero-center" data-aos="zoom-in" data-aos-duration="1300">
-                            <img src="<?= base_url('assets/img/cover-hero.webp') ?>" alt="BeritaSatu Malam Apresiasi"
+                            <img src="<?= esg_url('assets/img/cover-hero.webp') ?>" alt="BeritaSatu Malam Apresiasi"
                                 class="cover-hero-img">
                         </div>
 
@@ -1145,18 +1145,18 @@
                             <!-- All 7 Media Partner & Brand Logos matching Footer -->
                             <div class="portal-logos-row" data-aos="fade-up" data-aos-duration="1200"
                                 data-aos-delay="200">
-                                <img src="<?= base_url('assets/img/btv.webp') ?>" alt="BTV" class="portal-logo-item">
-                                <img src="<?= base_url('assets/img/brtst.webp') ?>" alt="BeritaSatu"
+                                <img src="<?= esg_url('assets/img/btv.webp') ?>" alt="BTV" class="portal-logo-item">
+                                <img src="<?= esg_url('assets/img/brtst.webp') ?>" alt="BeritaSatu"
                                     class="portal-logo-item">
-                                <img src="<?= base_url('assets/img/brtstdc.webp') ?>" alt="BeritaSatu.com"
+                                <img src="<?= esg_url('assets/img/brtstdc.webp') ?>" alt="BeritaSatu.com"
                                     class="portal-logo-item">
-                                <img src="<?= base_url('assets/img/id.webp') ?>" alt="Investor Daily Indonesia"
+                                <img src="<?= esg_url('assets/img/id.webp') ?>" alt="Investor Daily Indonesia"
                                     class="portal-logo-item">
-                                <img src="<?= base_url('assets/img/investor.webp') ?>" alt="Investor.id"
+                                <img src="<?= esg_url('assets/img/investor.webp') ?>" alt="Investor.id"
                                     class="portal-logo-item">
-                                <img src="<?= base_url('assets/img/jg.webp') ?>" alt="Jakarta Globe"
+                                <img src="<?= esg_url('assets/img/jg.webp') ?>" alt="Jakarta Globe"
                                     class="portal-logo-item">
-                                <img src="<?= base_url('assets/img/datasatu.webp') ?>" alt="DataSatu.com"
+                                <img src="<?= esg_url('assets/img/datasatu.webp') ?>" alt="DataSatu.com"
                                     class="portal-logo-item">
                             </div>
                         </div>
@@ -1538,7 +1538,7 @@
             btn.disabled = true;
             showRsvpLoadingModal();
 
-            fetch('<?= base_url('invitation/rsvp') ?>', {
+            fetch('<?= esg_url('invitation/rsvp') ?>', {
                 method: 'POST',
                 body: formData,
                 headers: {

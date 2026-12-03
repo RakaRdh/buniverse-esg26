@@ -6,8 +6,8 @@
   <title>Live Q&A Dashboard | <?= esc($site['title'] ?? 'Investor Daily Summit 2026') ?></title>
   
   <!-- Favicon -->
-  <link rel="shortcut icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
-  <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
+  <link rel="shortcut icon" type="image/x-icon" href="<?= esg_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
+  <link rel="icon" type="image/x-icon" href="<?= esg_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
   
   <!-- Google Fonts: Manrope & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
   
   <!-- Core Vanilla CSS & Styling -->
-  <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
-  <link rel="stylesheet" href="<?= base_url('assets/css/tailwind.css') ?>">
+  <link rel="stylesheet" href="<?= esg_url('assets/css/style.css') ?>">
+  <link rel="stylesheet" href="<?= esg_url('assets/css/tailwind.css') ?>">
 
   <?php if (!empty($themeProperties)): ?>
     <style id="live-theme-properties">
@@ -651,13 +651,13 @@
     <?php /* 2. Decorative Rotating Discs */ ?>
     <div class="hero-deco-wrap" aria-hidden="true" style="opacity: 0.6;">
       <div class="hero-deco-item hero-deco-topleft">
-        <img src="<?= base_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
+        <img src="<?= esg_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
       </div>
       <div class="hero-deco-main-mask">
         <div class="hero-deco-item hero-deco-main-perspective">
           <div class="hero-deco-tilt">
             <div class="hero-deco-spin">
-              <img src="<?= base_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
+              <img src="<?= esg_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
             </div>
           </div>
         </div>
@@ -670,7 +670,7 @@
       <?php /* Top Brand Bar */ ?>
       <div class="qna-dash-header">
         <div class="qna-dash-brand">
-          <a href="<?= base_url('/') ?>"><img src="<?= base_url('assets/img/logo_theme.webp') ?>" alt="Logo" class="qna-dash-logo"></a>
+          <a href="<?= esg_url('/') ?>"><img src="<?= esg_url('assets/img/logo_theme.webp') ?>" alt="Logo" class="qna-dash-logo"></a>
           <div>
             <h1 class="qna-dash-title">Q&A Live Dashboard</h1>
             <p class="qna-dash-subtitle"><?= esc($site['title'] ?? 'Investor Daily Summit 2026') ?> &bull; Forum Pertanyaan Sesi</p>
@@ -728,7 +728,7 @@
                   ?>
                   <?php foreach ($roomGroupedSessions as $rName => $sessList): ?>
                     <?php 
-                      $optGroupLabel = !empty($rName) ? ($dayPrefix . ' — ' . esc($rName)) : $dayPrefix;
+                      $optGroupLabel = !empty($rName) ? ($dayPrefix . ' â€” ' . esc($rName)) : $dayPrefix;
                     ?>
                     <optgroup label="<?= $optGroupLabel ?>">
                       <?php foreach ($sessList as $s): ?>
@@ -736,7 +736,7 @@
                           $optVal = $s['id'] . (!empty($s['item_id']) ? ':' . $s['item_id'] : '');
                         ?>
                         <option value="<?= $optVal ?>" <?= (!empty($filterSession) && $filterSession == $optVal) ? 'selected' : '' ?>>
-                          [<?= esc($s['start_time']) ?>] <?= esc($s['title']) ?><?= !empty($s['subtitle']) ? ' — ' . esc($s['subtitle']) : '' ?>
+                          [<?= esc($s['start_time']) ?>] <?= esc($s['title']) ?><?= !empty($s['subtitle']) ? ' â€” ' . esc($s['subtitle']) : '' ?>
                         </option>
                       <?php endforeach; ?>
                     </optgroup>
@@ -1103,7 +1103,7 @@
         if (q.session_time) sessionDetails.push(q.session_time);
         if (q.time_ago) sessionDetails.push(`(${q.time_ago})`);
 
-        modalSessionInfo.textContent = sessionDetails.join(' • ');
+        modalSessionInfo.textContent = sessionDetails.join(' â€¢ ');
         modalQuestionText.textContent = q.question || '';
         modalCounter.textContent = `Pertanyaan ${index + 1} dari ${currentQuestions.length}`;
 
@@ -1174,7 +1174,7 @@
           if (currentDayId) params.append('day_id', currentDayId);
           if (currentSessionId) params.append('session_id', currentSessionId);
 
-          const response = await fetch(`<?= base_url('qna/api/list') ?>?${params.toString()}`);
+          const response = await fetch(`<?= esg_url('qna/api/list') ?>?${params.toString()}`);
           if (!response.ok) return;
 
           const json = await response.json();

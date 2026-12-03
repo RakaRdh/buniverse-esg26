@@ -5,7 +5,7 @@
       <?php /* Brand lockup with B-Universe Logo */ ?>
       <div class="brand-lockup">
         <a href="#home" class="brand-logo-link brand-logo-link-a" aria-label="B-Universe">
-          <img src="<?= base_url('assets/img/buniverse.webp') ?>" alt="B-Universe" class="brand-logo-ids" style="height: 38px;">
+          <img src="<?= esg_url('assets/img/buniverse.webp') ?>" alt="B-Universe" class="brand-logo-ids" style="height: 38px;">
         </a>
       </div>
 
@@ -21,8 +21,21 @@
                 ['label' => 'Overview', 'url' => '#overview'],
                 ['label' => 'About Us', 'url' => '#about-us'],
                 ['label' => 'Categories', 'url' => '#categories'],
-                ['label' => 'Schedule', 'url' => '#schedule'],
+                ['label' => 'News', 'url' => '#news'],
             ];
+            $navItems = array_values(array_filter($navItems, static function ($item) {
+                return strtolower(trim((string) ($item['url'] ?? ''))) !== '#schedule';
+            }));
+            $hasNewsNav = false;
+            foreach ($navItems as $item) {
+                if (strtolower(trim((string) ($item['url'] ?? ''))) === '#news') {
+                    $hasNewsNav = true;
+                    break;
+                }
+            }
+            if (!$hasNewsNav) {
+                $navItems[] = ['label' => 'News', 'url' => '#news'];
+            }
             foreach ($navItems as $idx => $item):
           ?>
             <a href="<?= esc($item['url']) ?>" class="nav-link <?= $idx === 0 ? 'active' : '' ?>">
@@ -43,7 +56,7 @@
         <?php endif; ?>
         
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
-          <img src="<?= base_url('assets/img/hamburger.svg') ?>" alt="Menu" class="nav-toggle-icon" width="26" height="18">
+          <img src="<?= esg_url('assets/img/hamburger.svg') ?>" alt="Menu" class="nav-toggle-icon" width="26" height="18">
         </button>
       </div>
 

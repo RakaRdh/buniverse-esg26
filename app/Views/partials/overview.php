@@ -28,7 +28,7 @@
       </div>
       <div class="overview-right">
         <div class="overview-img-wrap">
-          <img src="<?= base_url('assets/img/overview.webp') ?>" alt="Overview Investor Daily ESG" class="overview-img">
+          <img src="<?= esg_url('assets/img/overview.webp') ?>" alt="Overview Investor Daily ESG" class="overview-img">
         </div>
       </div>
     </div>

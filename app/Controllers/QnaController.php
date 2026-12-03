@@ -19,7 +19,7 @@ class QnaController extends BaseController
             'http://127.0.0.1:8081/api/v1/' . ltrim($endpoint, '/'),
             'http://[::1]:8081/api/v1/' . ltrim($endpoint, '/'),
             //'https://dev.investordailysummit.com/backend/api/v1/' . ltrim($endpoint, '/'),
-            base_url('backend/api/v1/'. ltrim($endpoint, '/')),
+            esg_url('backend/api/v1/'. ltrim($endpoint, '/')),
         ];
 
         foreach ($apiUrls as $apiUrl) {

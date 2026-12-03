@@ -10,7 +10,7 @@
 
     <?php
       $items = [];
-      $defaultImg = base_url('assets/img/image1.webp');
+      $defaultImg = esg_url('assets/img/image1.webp');
 
       if (!empty($galleryImages) && is_array($galleryImages)) {
           foreach ($galleryImages as $g) {
@@ -23,11 +23,11 @@
 
       // Fallback images if fewer than 5
       $fallbackImgs = [
-          base_url('assets/img/image1.webp'),
-          base_url('assets/img/gallery1.webp'),
-          base_url('assets/img/gallery2.webp'),
-          base_url('assets/img/gallery3.webp'),
-          base_url('assets/img/image1.webp'),
+          esg_url('assets/img/image1.webp'),
+          esg_url('assets/img/gallery1.webp'),
+          esg_url('assets/img/gallery2.webp'),
+          esg_url('assets/img/gallery3.webp'),
+          esg_url('assets/img/image1.webp'),
       ];
 
       // If empty or less than 5 items, provide minimum defaults

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Q&A Session — <?= esc($sessionTitle) ?> | <?= esc($site['title'] ?? 'Investor Daily Summit 2026') ?></title>
+  <title>Q&A Session â€” <?= esc($sessionTitle) ?> | <?= esc($site['title'] ?? 'Investor Daily Summit 2026') ?></title>
   
   <!-- Favicon -->
-  <link rel="shortcut icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
-  <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
+  <link rel="shortcut icon" type="image/x-icon" href="<?= esg_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
+  <link rel="icon" type="image/x-icon" href="<?= esg_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
   
   <!-- Google Fonts: Manrope & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
   
   <!-- Core Vanilla CSS & Styling -->
-  <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
-  <link rel="stylesheet" href="<?= base_url('assets/css/tailwind.css') ?>">
+  <link rel="stylesheet" href="<?= esg_url('assets/css/style.css') ?>">
+  <link rel="stylesheet" href="<?= esg_url('assets/css/tailwind.css') ?>">
 
   <?php if (!empty($themeProperties)): ?>
     <style id="live-theme-properties">
@@ -279,7 +279,7 @@
     <div class="hero-deco-wrap" aria-hidden="true">
       <?php /* Deco A: Top Left Subtle Accent */ ?>
       <div class="hero-deco-item hero-deco-topleft">
-        <img src="<?= base_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
+        <img src="<?= esg_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
       </div>
 
       <?php /* Deco B: Center-Right Perspective 3D Spinning Disc wrapped with static Luminance mask */ ?>
@@ -287,7 +287,7 @@
         <div class="hero-deco-item hero-deco-main-perspective">
           <div class="hero-deco-tilt">
             <div class="hero-deco-spin">
-              <img src="<?= base_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
+              <img src="<?= esg_url('assets/img/decoration.png') ?>" alt="" class="hero-deco-img">
             </div>
           </div>
         </div>
@@ -299,10 +299,10 @@
       
       <?php /* Brand Header */ ?>
       <div class="qna-brand-header">
-        <a href="<?= base_url('/') ?>"><img src="<?= base_url('assets/img/logo_theme.webp') ?>" alt="<?= esc($site['title'] ?? 'Investor Daily Summit') ?>" class="qna-logo-img"></a>
+        <a href="<?= esg_url('/') ?>"><img src="<?= esg_url('assets/img/logo_theme.webp') ?>" alt="<?= esc($site['title'] ?? 'Investor Daily Summit') ?>" class="qna-logo-img"></a>
         <?php if (!empty($sessionNotFound)): ?>
           <span class="qna-session-badge" style="background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #f87171;">
-            404 • Sesi Tidak Ditemukan
+            404 â€¢ Sesi Tidak Ditemukan
           </span>
           <h1 class="qna-session-title"><?= esc($sessionTitle) ?></h1>
           <?php if (!empty($sessionSubtitle)): ?>
@@ -342,7 +342,7 @@
             </p>
             <?php /*
             <div style="display: flex; flex-direction: column; gap: 12px;">
-              <a href="<?= base_url('/#schedule') ?>" class="qna-btn-submit" style="text-decoration: none; justify-content: center;">
+              <a href="<?= esg_url('/#schedule') ?>" class="qna-btn-submit" style="text-decoration: none; justify-content: center;">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                   <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -351,7 +351,7 @@
                 </svg>
                 <span>Lihat Jadwal Sesi Lengkap</span>
               </a>
-              <a href="<?= base_url('/') ?>" class="qna-btn-secondary" style="text-decoration: none; justify-content: center;">
+              <a href="<?= esg_url('/') ?>" class="qna-btn-secondary" style="text-decoration: none; justify-content: center;">
                 <span>Kembali ke Beranda Utama</span>
               </a>
             </div>
@@ -359,7 +359,7 @@
           </div>
         <?php else: ?>
           <?php /* Active QnA Form */ ?>
-          <form id="qnaForm" method="POST" action="<?= base_url('qna/submit') ?>">
+          <form id="qnaForm" method="POST" action="<?= esg_url('qna/submit') ?>">
             <?= csrf_field() ?>
             
             <?php if (!empty($sessionId)): ?>
@@ -388,12 +388,12 @@
                         ?>
                         <?php foreach ($roomGrouped as $rName => $sessList): ?>
                           <?php 
-                            $optGroupLabel = !empty($rName) ? ($dayPrefix . ' — ' . esc($rName)) : $dayPrefix;
+                            $optGroupLabel = !empty($rName) ? ($dayPrefix . ' â€” ' . esc($rName)) : $dayPrefix;
                           ?>
                           <optgroup label="<?= $optGroupLabel ?>">
                             <?php foreach ($sessList as $s): ?>
                               <option value="<?= $s['id'] ?><?= !empty($s['item_id']) ? ':' . $s['item_id'] : '' ?>">
-                                [<?= esc($s['start_time']) ?>] <?= esc($s['title']) ?><?= !empty($s['subtitle']) ? ' — ' . esc($s['subtitle']) : '' ?>
+                                [<?= esc($s['start_time']) ?>] <?= esc($s['title']) ?><?= !empty($s['subtitle']) ? ' â€” ' . esc($s['subtitle']) : '' ?>
                               </option>
                             <?php endforeach; ?>
                           </optgroup>

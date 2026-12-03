@@ -11,7 +11,7 @@
  * 5. Media Brands Row:
  *    - btv.webp, brtst.webp, brtstdc.webp, investor.webp, id.webp, jg.webp, datasatu.webp
  * 6. Bottom Row:
- *    - Copyright © 2026
+ *    - Copyright Â© 2026
  */
 $socials = !empty($site['socials']) ? $site['socials'] : [];
 $fbUrl = !empty($socials['facebook']) ? $socials['facebook'] : 'https://facebook.com';
@@ -30,7 +30,7 @@ $ttUrl = !empty($socials['tiktok']) ? $socials['tiktok'] : 'https://tiktok.com';
       <div class="map-footer-left-group">
         <!-- B-Universe White Logo -->
         <a href="#home" class="map-footer-logo-link" aria-label="B-Universe Home">
-          <img src="<?= base_url('assets/img/buniverse-white.webp') ?>" alt="B-Universe" class="map-footer-logo">
+          <img src="<?= esg_url('assets/img/buniverse-white.webp') ?>" alt="B-Universe" class="map-footer-logo">
         </a>
 
         <!-- Footer Nav Links -->
@@ -39,7 +39,7 @@ $ttUrl = !empty($socials['tiktok']) ? $socials['tiktok'] : 'https://tiktok.com';
           <a href="#overview" class="map-footer-nav-link">OVERVIEW</a>
           <a href="#about-us" class="map-footer-nav-link">ABOUT US</a>
           <a href="#categories" class="map-footer-nav-link">CATEGORIES</a>
-          <a href="#schedule" class="map-footer-nav-link">SCHEDULE</a>
+          <a href="#news" class="map-footer-nav-link">NEWS</a>
         </nav>
       </div>
 
@@ -91,25 +91,25 @@ $ttUrl = !empty($socials['tiktok']) ? $socials['tiktok'] : 'https://tiktok.com';
     <!-- Media Partners Brands Row: btv, brtst, brtstdc, investor, id, jg, datasatu -->
     <div class="map-footer-brands-row">
       <div class="map-brand-item">
-        <a href="https://btv.id/" target="_blank"><img src="<?= base_url('assets/img/btv.webp') ?>" alt="BTV" class="map-brand-logo"></a>
+        <a href="https://btv.id/" target="_blank"><img src="<?= esg_url('assets/img/btv.webp') ?>" alt="BTV" class="map-brand-logo"></a>
       </div>
       <div class="map-brand-item">
-        <a href="https://www.beritasatu.com/btv-live-streaming" target="_blank"><img src="<?= base_url('assets/img/brtst.webp') ?>" alt="BeritaSatu" class="map-brand-logo"></a>
+        <a href="https://www.beritasatu.com/btv-live-streaming" target="_blank"><img src="<?= esg_url('assets/img/brtst.webp') ?>" alt="BeritaSatu" class="map-brand-logo"></a>
       </div>
       <div class="map-brand-item">
-        <a href="https://www.beritasatu.com" target="_blank"><img src="<?= base_url('assets/img/brtstdc.webp') ?>" alt="BeritaSatu.com" class="map-brand-logo"></a>
+        <a href="https://www.beritasatu.com" target="_blank"><img src="<?= esg_url('assets/img/brtstdc.webp') ?>" alt="BeritaSatu.com" class="map-brand-logo"></a>
       </div>
       <div class="map-brand-item">
-        <a href="https://subscribe.investor.id/" target="_blank"><img src="<?= base_url('assets/img/id.webp') ?>" alt="Investor Daily Indonesia" class="map-brand-logo"></a>
+        <a href="https://subscribe.investor.id/" target="_blank"><img src="<?= esg_url('assets/img/id.webp') ?>" alt="Investor Daily Indonesia" class="map-brand-logo"></a>
       </div>
       <div class="map-brand-item">
-        <a href="https://www.investor.id" target="_blank"><img src="<?= base_url('assets/img/investor.webp') ?>" alt="Investor.id" class="map-brand-logo"></a>
+        <a href="https://www.investor.id" target="_blank"><img src="<?= esg_url('assets/img/investor.webp') ?>" alt="Investor.id" class="map-brand-logo"></a>
       </div>
       <div class="map-brand-item">
-        <a href="https://www.jakartaglobe.id" target="_blank"><img src="<?= base_url('assets/img/jg.webp') ?>" alt="Jakarta Globe" class="map-brand-logo"></a>
+        <a href="https://www.jakartaglobe.id" target="_blank"><img src="<?= esg_url('assets/img/jg.webp') ?>" alt="Jakarta Globe" class="map-brand-logo"></a>
       </div>
       <div class="map-brand-item">
-        <a href="https://www.datasatu.com" target="_blank"><img src="<?= base_url('assets/img/datasatu.webp') ?>" alt="DataSatu.com" class="map-brand-logo"></a>
+        <a href="https://www.datasatu.com" target="_blank"><img src="<?= esg_url('assets/img/datasatu.webp') ?>" alt="DataSatu.com" class="map-brand-logo"></a>
       </div>
     </div>
 

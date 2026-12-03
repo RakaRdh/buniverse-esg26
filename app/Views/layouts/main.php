@@ -6,7 +6,7 @@
   <?php
     $metaTitle = !empty($seo['meta_title']) ? $seo['meta_title'] : $site['title'];
     $metaDesc  = !empty($seo['meta_description']) ? $seo['meta_description'] : ($site['title'] . '. ' . $site['dates'] . ' di ' . $site['venue'] . '. Forum investasi terbesar di Indonesia.');
-    $ogImage   = !empty($seo['og_image_url']) ? $seo['og_image_url'] : base_url('assets/img/image1.png');
+    $ogImage   = !empty($seo['og_image_url']) ? $seo['og_image_url'] : esg_url('assets/img/image1.png');
   ?>
   <title><?= esc($metaTitle) ?></title>
   <meta name="description" content="<?= esc($metaDesc) ?>">
@@ -16,8 +16,8 @@
   <meta property="og:type" content="website">
   
   <?php /* Favicon */ ?>
-  <link rel="shortcut icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
-  <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
+  <link rel="shortcut icon" type="image/x-icon" href="<?= esg_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
+  <link rel="icon" type="image/x-icon" href="<?= esg_url('favicon.ico') ?>?v=<?= file_exists(FCPATH . 'favicon.ico') ? filemtime(FCPATH . 'favicon.ico') : time() ?>">
   
   <?php /* Google Fonts: Manrope & Playfair Display */ ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,9 +25,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
   
   <?php /* Core Vanilla CSS */ ?>
-  <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>?v=<?= file_exists(FCPATH . 'assets/css/style.css') ? filemtime(FCPATH . 'assets/css/style.css') : time() ?>">
+  <link rel="stylesheet" href="<?= esg_url('assets/css/style.css') ?>?v=<?= file_exists(FCPATH . 'assets/css/style.css') ? filemtime(FCPATH . 'assets/css/style.css') : time() ?>">
   <?php /* Tailwind Perintilan CSS */ ?>
-  <link rel="stylesheet" href="<?= base_url('assets/css/tailwind.css') ?>?v=<?= file_exists(FCPATH . 'assets/css/tailwind.css') ? filemtime(FCPATH . 'assets/css/tailwind.css') : time() ?>">
+  <link rel="stylesheet" href="<?= esg_url('assets/css/tailwind.css') ?>?v=<?= file_exists(FCPATH . 'assets/css/tailwind.css') ? filemtime(FCPATH . 'assets/css/tailwind.css') : time() ?>">
 
   <?php if (!empty($themeProperties)): ?>
     <?php /* Live Dynamic Theme CSS Custom Properties from BackendCMS */ ?>
@@ -62,21 +62,18 @@
       <?= $this->include('partials/categories') ?>
 
       <?php /* 6. Event Schedule Section */ ?>
-      <?= $this->include('partials/schedule/index') ?>
+      <?php //$this->include('partials/schedule/index') ?>
+
+      <?php /* 7. News Section */ ?>
+      <?= $this->include('partials/news') ?>
 
       <?php /* 8. Footer (Transparent inside wrapper, sitting on top of the bottom rotated background) */ ?>
       <?= $this->include('partials/footer') ?>
     </div>
   </main>
 
-  <?php /* 9. Speaker Detail Modal */ ?>
-  <?= $this->include('partials/speaker_modal') ?>
-
   <?php /* 9.1 Gallery Lightbox Modal */ ?>
   <?= $this->include('partials/gallery_modal') ?>
-
-  <?php /* 9.2 Persistent Floating Bottom Action Bar */ ?>
-  <?= $this->include('partials/floating_bottom') ?>
 
   <?php /* 10. Floating Back to Top Button */ ?>
   <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Kembali ke atas">
@@ -87,6 +84,6 @@
   </button>
 
   <?php /* Interactive JavaScript */ ?>
-  <script src="<?= base_url('assets/js/main.js') ?>?v=<?= file_exists(FCPATH . 'assets/js/main.js') ? filemtime(FCPATH . 'assets/js/main.js') : time() ?>"></script>
+  <script src="<?= esg_url('assets/js/main.js') ?>?v=<?= file_exists(FCPATH . 'assets/js/main.js') ? filemtime(FCPATH . 'assets/js/main.js') : time() ?>"></script>
 </body>
 </html>

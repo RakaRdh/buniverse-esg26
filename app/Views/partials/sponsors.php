@@ -34,7 +34,7 @@
             <div class="sponsor-row <?= esc($row['tier']) ?>">
               <?php foreach ($row['logos'] as $item): ?>
                 <div class="sponsor-logo-item" title="<?= esc($item['name']) ?>">
-                  <img src="<?= base_url('assets/img/' . esc($item['logo'])) ?>" 
+                  <img src="<?= esg_url('assets/img/' . esc($item['logo'])) ?>" 
                        alt="<?= esc($item['name']) ?>" 
                        loading="lazy">
                 </div>
@@ -71,7 +71,7 @@
             <div class="sponsor-row <?= esc($row['tier']) ?>">
               <?php foreach ($row['logos'] as $item): ?>
                 <div class="sponsor-logo-item" title="<?= esc($item['name']) ?>">
-                  <img src="<?= base_url('assets/img/' . esc($item['logo'])) ?>" 
+                  <img src="<?= esg_url('assets/img/' . esc($item['logo'])) ?>" 
                        alt="<?= esc($item['name']) ?>" 
                        loading="lazy">
                 </div>

@@ -2,7 +2,7 @@
   <div class="container">
     <div class="about-us-header">
       <h2 class="section-title about-us-title">
-        <span>ESG 2026</span>
+        <span><?= esc($overview['title'] ?? 'ESG 2026') ?></span>
       </h2>
     </div>
 
@@ -23,7 +23,7 @@
 
       <div class="about-us-right">
         <div class="about-us-img-wrap">
-          <img src="<?= base_url('assets/img/bsma.webp') ?>" alt="Investor Daily ESG 2026" class="about-us-img">
+          <img src="<?= esg_url('assets/img/bsma.webp') ?>" alt="Investor Daily ESG 2026" class="about-us-img">
         </div>
       </div>
     </div>
@@ -34,7 +34,7 @@
         <h3 class="about-stats-heading">Bersama Membangun Keberlanjutan</h3>
         <div class="about-stats-grid">
           <div class="about-stat-col">
-            <div class="map-stat-number" data-target="9" data-prefix="">9</div>
+            <div class="map-stat-number" data-target="8" data-prefix="">8</div>
             <div class="about-stat-label">CATEGORIES</div>
           </div>
           <div class="about-stat-col">

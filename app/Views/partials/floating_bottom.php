@@ -11,9 +11,9 @@
   $floatingVariant = $floatingSlot['variant'] ?? 'auto';
 
   if ($floatingVariant === 'color') {
-      $floatingLogo = !empty($site['logo_a_color']) ? $site['logo_a_color'] : (!empty($site['logo_floating']) ? $site['logo_floating'] : base_url('assets/img/logo_ids26_color.webp'));
+      $floatingLogo = !empty($site['logo_a_color']) ? $site['logo_a_color'] : (!empty($site['logo_floating']) ? $site['logo_floating'] : esg_url('assets/img/logo_ids26_color.webp'));
   } else {
-      $floatingLogo = !empty($site['logo_floating']) ? $site['logo_floating'] : (!empty($site['logo_a_white']) ? $site['logo_a_white'] : base_url('assets/img/logo_ids26_white.webp'));
+      $floatingLogo = !empty($site['logo_floating']) ? $site['logo_floating'] : (!empty($site['logo_a_white']) ? $site['logo_a_white'] : esg_url('assets/img/logo_ids26_white.webp'));
   }
 ?>
 <div class="floating-bottom-bar" id="floatingBottomBar" role="region" aria-label="Quick registration bar">
