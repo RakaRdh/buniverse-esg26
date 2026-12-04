@@ -3,8 +3,9 @@
     <div class="header-inner">
       
       <?php /* Brand lockup with B-Universe Logo */ ?>
+      <?php $isSubPage = trim((string) uri_string(), '/') !== ''; ?>
       <div class="brand-lockup">
-        <a href="#home" class="brand-logo-link brand-logo-link-a" aria-label="B-Universe">
+        <a href="<?= $isSubPage ? esg_url('/') : '#home' ?>" class="brand-logo-link brand-logo-link-a" aria-label="B-Universe">
           <img src="<?= esg_url('assets/img/buniverse.webp') ?>" alt="B-Universe" class="brand-logo-ids" style="height: 38px;">
         </a>
       </div>
@@ -22,23 +23,32 @@
                 ['label' => 'About Us', 'url' => '#about-us'],
                 ['label' => 'Categories', 'url' => '#categories'],
                 ['label' => 'News', 'url' => '#news'],
+                ['label' => 'Gallery', 'url' => '#gallery'],
             ];
             $navItems = array_values(array_filter($navItems, static function ($item) {
                 return strtolower(trim((string) ($item['url'] ?? ''))) !== '#schedule';
             }));
             $hasNewsNav = false;
+            $hasGalleryNav = false;
             foreach ($navItems as $item) {
-                if (strtolower(trim((string) ($item['url'] ?? ''))) === '#news') {
-                    $hasNewsNav = true;
-                    break;
-                }
+                $u = strtolower(trim((string) ($item['url'] ?? '')));
+                if ($u === '#news') $hasNewsNav = true;
+                if ($u === '#gallery') $hasGalleryNav = true;
             }
             if (!$hasNewsNav) {
                 $navItems[] = ['label' => 'News', 'url' => '#news'];
             }
+            if (!$hasGalleryNav) {
+                $navItems[] = ['label' => 'Gallery', 'url' => '#gallery'];
+            }
             foreach ($navItems as $idx => $item):
+              $navHref = (string) ($item['url'] ?? '#');
+              if ($isSubPage && str_starts_with($navHref, '#')) {
+                  $navHref = esg_url('/') . $navHref;
+              }
+              $isGalleryActive = $isSubPage && str_ends_with($navHref, '#gallery');
           ?>
-            <a href="<?= esc($item['url']) ?>" class="nav-link <?= $idx === 0 ? 'active' : '' ?>">
+            <a href="<?= esc($navHref) ?>" class="nav-link <?= (!$isSubPage && $idx === 0) || $isGalleryActive ? 'active' : '' ?>">
               <?= esc($item['label']) ?>
             </a>
           <?php endforeach; ?>

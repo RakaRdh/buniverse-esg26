@@ -8,6 +8,16 @@ class Home extends BaseController
 {
     public function index(): string
     {
+        return view('home', $this->loadEventData());
+    }
+
+    public function gallery(): string
+    {
+        return view('gallery', $this->loadEventData());
+    }
+
+    private function loadEventData(): array
+    {
         $mock = config(MockData::class);
 
         $site = $mock->site;
@@ -635,7 +645,7 @@ class Home extends BaseController
             'seo' => $seo,
         ];
 
-        return view('home', $data);
+        return $data;
     }
 
     /**

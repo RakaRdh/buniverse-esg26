@@ -28,18 +28,20 @@ $ttUrl = !empty($socials['tiktok']) ? $socials['tiktok'] : 'https://tiktok.com';
     <div class="map-footer-top-row">
       
       <div class="map-footer-left-group">
+        <?php $footerBase = trim((string) uri_string(), '/') !== '' ? esg_url('/') : ''; ?>
         <!-- B-Universe White Logo -->
-        <a href="#home" class="map-footer-logo-link" aria-label="B-Universe Home">
-          <img src="<?= esg_url('assets/img/buniverse-white.webp') ?>" alt="B-Universe" class="map-footer-logo">
+        <a href="<?= $footerBase ?>#home" class="map-footer-logo-link" aria-label="B-Universe Home">
+          <img src="<?= esg_url('assets/img/buniverse.webp') ?>" alt="B-Universe" class="map-footer-logo">
         </a>
 
         <!-- Footer Nav Links -->
         <nav class="map-footer-nav" aria-label="Footer Navigation">
-          <a href="#home" class="map-footer-nav-link">HOME</a>
-          <a href="#overview" class="map-footer-nav-link">OVERVIEW</a>
-          <a href="#about-us" class="map-footer-nav-link">ABOUT US</a>
-          <a href="#categories" class="map-footer-nav-link">CATEGORIES</a>
-          <a href="#news" class="map-footer-nav-link">NEWS</a>
+          <a href="<?= $footerBase ?>#home" class="map-footer-nav-link">HOME</a>
+          <a href="<?= $footerBase ?>#overview" class="map-footer-nav-link">OVERVIEW</a>
+          <a href="<?= $footerBase ?>#about-us" class="map-footer-nav-link">ABOUT US</a>
+          <a href="<?= $footerBase ?>#categories" class="map-footer-nav-link">CATEGORIES</a>
+          <a href="<?= $footerBase ?>#news" class="map-footer-nav-link">NEWS</a>
+          <a href="<?= $footerBase ?>#gallery" class="map-footer-nav-link">GALLERY</a>
         </nav>
       </div>
 

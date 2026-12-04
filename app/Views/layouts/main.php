@@ -50,7 +50,7 @@
     <?php /* 2. Hero Section */ ?>
     <?= $this->include('partials/hero') ?>
 
-    <?php /* Wrapper with background bg.webp placed right under hero, covering all sections including footer */ ?>
+    <?php /* Wrapper with static #adf2d2 background placed right under hero, covering all sections including footer */ ?>
     <div class="content-bg-wrapper">
       <?php /* 3. Overview Section */ ?>
       <?= $this->include('partials/overview') ?>
@@ -62,8 +62,11 @@
       <?= $this->include('partials/categories') ?>
 
       <?php /* 6. Event Schedule Section */ ?>
-      <?php //$this->include('partials/schedule/index') ?>
+      <?= $this->include('partials/schedule/index') ?>
 
+      <?php /* 7.1 Gallery Section */ ?>
+      <?= $this->include('partials/gallery') ?>
+      
       <?php /* 7. News Section */ ?>
       <?= $this->include('partials/news') ?>
 
