@@ -979,7 +979,7 @@ button {
 
 .map-schedule-row {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 220px 1fr;
   gap: 32px;
   padding: 24px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -1036,15 +1036,15 @@ button {
 .map-session-title .session-title-main {
   font-family: var(--font-sans);
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   color: #ffffff;
   line-height: 1.35;
 }
 
 .map-session-subtitle {
   font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
   color: #d9d9d9;
   line-height: 1.45;
   margin-top: 2px;
@@ -1630,8 +1630,8 @@ img[alt="BTV"].map-brand-logo {
 
 /* Subtitle event: dibuat font-weight medium (500) per instruksi user */
 .session-subtitle {
-  font-size: 20px;
-  font-weight: 900 !important;
+  font-size: 16px;
+  font-weight: 400 !important;
   /* color: var(--red-5, #346c21); */
   margin-top: 4px;
   margin-bottom: 8px;
@@ -5989,10 +5989,18 @@ a.nav-link.active {
 
 .map-session-title .session-title-main {
   color: var(--primary-esg-10, #00521b) !important;
+  font-weight: 700 !important;
 }
 
 .map-session-subtitle {
   color: var(--primary-esg-9, #006823) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+}
+
+.map-session-subtitle b,
+.map-session-subtitle strong {
+  font-weight: 700 !important;
 }
 
 /* 3. About Stats Banner (Gambar 3): Larger height & gap 270px */

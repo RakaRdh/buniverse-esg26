@@ -111,7 +111,9 @@ $timeUnit = !empty($tBits[1]) ? $tBits[1] : 'WIB';
           // Format single start time or range
           $timeDisplay = '';
           if (!empty($item['start_time'])) {
-              $timeDisplay = str_replace(':', '.', substr(trim($item['start_time']), 0, 5)) . ' WIB';
+              $st = str_replace(':', '.', substr(trim($item['start_time']), 0, 5));
+              $et = !empty($item['end_time']) ? str_replace(':', '.', substr(trim($item['end_time']), 0, 5)) : '';
+              $timeDisplay = $et !== '' ? "{$st} - {$et} WIB" : "{$st} WIB";
           } elseif (!empty($item['time'])) {
               $timeDisplay = str_replace(':', '.', $item['time']);
           }
@@ -132,12 +134,12 @@ $timeUnit = !empty($tBits[1]) ? $tBits[1] : 'WIB';
             <!-- Kolom Konten (Kanan): Judul, Subtitle, Speaker Card -->
             <div class="schedule-content-col map-content-col">
               <h3 class="session-title map-session-title">
-                <span class="session-title-main"><?= esc($item['title'] ?? '') ?></span>
+                <span class="session-title-main"><?= nl2br(strip_tags(str_replace(['\n', '/n'], "\n", $item['title'] ?? ''), '<b><strong><i><em><u><br>')) ?></span>
               </h3>
 
               <?php if (!empty($item['subtitle'])): ?>
                 <div class="session-subtitle map-session-subtitle">
-                  <?= esc($item['subtitle']) ?>
+                  <?= nl2br(strip_tags(str_replace(['\n', '/n'], "\n", $item['subtitle']), '<b><strong><i><em><u><br>')) ?>
                 </div>
               <?php endif; ?>
 

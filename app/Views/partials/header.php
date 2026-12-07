@@ -22,18 +22,21 @@
                 ['label' => 'Overview', 'url' => '#overview'],
                 ['label' => 'About Us', 'url' => '#about-us'],
                 ['label' => 'Categories', 'url' => '#categories'],
+                ['label' => 'Schedule', 'url' => '#schedule'],
                 ['label' => 'News', 'url' => '#news'],
                 ['label' => 'Gallery', 'url' => '#gallery'],
             ];
-            $navItems = array_values(array_filter($navItems, static function ($item) {
-                return strtolower(trim((string) ($item['url'] ?? ''))) !== '#schedule';
-            }));
+            $hasScheduleNav = false;
             $hasNewsNav = false;
             $hasGalleryNav = false;
             foreach ($navItems as $item) {
                 $u = strtolower(trim((string) ($item['url'] ?? '')));
+                if ($u === '#schedule') $hasScheduleNav = true;
                 if ($u === '#news') $hasNewsNav = true;
                 if ($u === '#gallery') $hasGalleryNav = true;
+            }
+            if (!$hasScheduleNav) {
+                $navItems[] = ['label' => 'Schedule', 'url' => '#schedule'];
             }
             if (!$hasNewsNav) {
                 $navItems[] = ['label' => 'News', 'url' => '#news'];

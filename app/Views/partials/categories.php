@@ -1,14 +1,14 @@
 <?php
   // Alternating checkerboard pattern using Overview palette (Green & Blue/Cyan)
   $categories = [
-      ['title' => 'ENVIROMENT & SUSTAINABILITY', 'variant' => 'esg-cat-green'],
-      ['title' => 'SOCIAL & CIRCULAR ECONOMY',   'variant' => 'esg-cat-blue'],
-      ['title' => 'GOVERNANCE & TRANSPARANCY',   'variant' => 'esg-cat-blue'],
-      ['title' => 'ECO-INNOVATION',              'variant' => 'esg-cat-green'],
-      ['title' => 'COMMUNITY EMPOWERMENT',       'variant' => 'esg-cat-green'],
-      ['title' => 'SOCIAL INNOVATION',           'variant' => 'esg-cat-blue'],
-      ['title' => 'CERTIFIED GOVERNANCE',        'variant' => 'esg-cat-blue'],
-      ['title' => 'GOVERNANCE TRAINING',         'variant' => 'esg-cat-green'],
+      ['title' => 'Environment & Sustainability Excellence', 'variant' => 'esg-cat-green'],
+      ['title' => 'Appreciation for Eco-Innovation',   'variant' => 'esg-cat-blue'],
+      ['title' => 'Social & Circular Economy Excellence',   'variant' => 'esg-cat-blue'],
+      ['title' => 'Initiative in Community Empowerment',              'variant' => 'esg-cat-green'],
+      ['title' => 'Initiative in Social Innovation',       'variant' => 'esg-cat-green'],
+      ['title' => 'Governance & Transparency Excellence',           'variant' => 'esg-cat-blue'],
+      ['title' => 'Certified Excellence in Governance',        'variant' => 'esg-cat-blue'],
+      ['title' => 'Excellence in Governance Training',         'variant' => 'esg-cat-green'],
   ];
 ?>
 <section class="categories-section" id="categories">
